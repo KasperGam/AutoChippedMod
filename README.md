@@ -1,5 +1,7 @@
 # Auto Chipped
 
+![Logo](./common/src/main/resources/icon.png)
+
 This is a simple add-on mod for [Chipped](https://www.curseforge.com/minecraft/mc-mods/chipped) adding a new block, the **Auto Workbench** that allows you to automate the creation of chipped blocks.
 
 This allows for automation with vanilla hoppers or any other automation mod if you wanted that kind of thing! No more clicking through the chisel menus to interrupt your building process.
