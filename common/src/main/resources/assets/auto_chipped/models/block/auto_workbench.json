@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "auto_chipped:block/auto_workbench_bottom",
+    "east": "auto_chipped:block/auto_workbench_side",
+    "north": "auto_chipped:block/auto_workbench_side",
+    "particle": "auto_chipped:block/auto_workbench_side",
+    "south": "auto_chipped:block/auto_workbench_side",
+    "up": "auto_chipped:block/auto_workbench_top",
+    "west": "auto_chipped:block/auto_workbench_side"
+  }
+}

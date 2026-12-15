@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item":  "chipped:alchemy_bench"
+    },
+    {
+      "item":  "chipped:botanist_workbench"
+    },
+    {
+      "item":  "chipped:carpenters_table"
+    },
+    {
+      "item":  "chipped:glassblower"
+    },
+    {
+      "item":  "chipped:loom_table"
+    },
+    {
+      "item":  "chipped:mason_table"
+    },
+    {
+      "item":  "chipped:tinkering_table"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "auto_chipped:auto_workbench"
+  }
+}

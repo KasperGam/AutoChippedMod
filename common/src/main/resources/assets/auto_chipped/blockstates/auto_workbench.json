@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "auto_chipped:block/auto_workbench"
+    }
+  }
+}
