@@ -8,11 +8,11 @@
     "Kasper Gammeltoft"
   ],
   "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
+    "homepage": "https://github.com/KasperGam/AutoChippedMod",
+    "sources": "https://github.com/KasperGam/AutoChippedMod"
   },
   "license": "CC0-1.0",
-  "icon": "assets/auto_chipped/icon.png",
+  "icon": "icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
