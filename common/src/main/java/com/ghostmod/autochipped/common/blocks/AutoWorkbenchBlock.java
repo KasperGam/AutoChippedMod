@@ -53,6 +53,7 @@ public class AutoWorkbenchBlock extends BaseEntityBlock {
             BlockEntity blockEntity = level.getBlockEntity(blockPos);
             if (blockEntity instanceof AutoWorkbenchBlockEntity workbenchEntity) {
                 if (level instanceof ServerLevel) {
+                    workbenchEntity.setItem(AutoWorkbenchBlockEntity.SLOT_SELECTED_RESULT, ItemStack.EMPTY);
                     Containers.dropContents(level, blockPos, workbenchEntity);
                 }
 
