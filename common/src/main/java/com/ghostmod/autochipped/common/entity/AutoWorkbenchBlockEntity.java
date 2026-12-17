@@ -43,6 +43,8 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
     public static final int MAX_POWER_DATA_INDEX = 3;
     public static final int CONTAINER_DATA_COUNT = 4;
 
+    public static final int FE_PER_TICK = 50;
+
     protected int craftProgress = 0;
     protected int maxCraftProgress = 10;
 
@@ -201,6 +203,11 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
             return;
         }
 
+        if(power < FE_PER_TICK) {
+            return;
+        }
+
+        power -= FE_PER_TICK;
         craftProgress++;
         if(craftProgress >= maxCraftProgress) {
             craftProgress = 0;
