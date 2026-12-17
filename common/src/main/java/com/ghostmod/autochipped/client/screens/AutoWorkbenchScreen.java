@@ -102,7 +102,7 @@ public class AutoWorkbenchScreen extends AbstractContainerScreen<AutoWorkbenchMe
         graphics.pose().translate(0, 0, 50);
         // Should take in sprite, sprite width/height, sprite start x/y, screen x/y, tint color, sprite width/height to draw
         // The progress bar sprite size is 27/13
-        graphics.blitSprite(PROGRESS_SPRITE, 27, 13, 0, 0, left + 71, top + 19, 0xFFFFFFFF, width, 13);
+        graphics.blitSprite(PROGRESS_SPRITE, 27, 13, 0, 0, left + 71, top + 19, 0, width, 13);
         graphics.pose().popPose();
 
         // Render power bar
@@ -110,7 +110,7 @@ public class AutoWorkbenchScreen extends AbstractContainerScreen<AutoWorkbenchMe
         graphics.pose().pushPose();
         graphics.pose().translate(0, 31 - powerHeight, 50);
         // The power bar sprite size is 9/31
-        graphics.blitSprite(POWER_SPRITE, 9, 31, 0, 0, left + 165, top + 12, 0xFFFFFFFF, 9, powerHeight);
+        graphics.blitSprite(POWER_SPRITE, 9, 31, 0, 0, left + 165, top + 12, 0, 9, powerHeight);
         graphics.pose().popPose();
     }
     @Override

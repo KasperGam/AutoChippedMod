@@ -3,8 +3,9 @@ pluginManagement {
         maven { url = 'https://maven.fabricmc.net/' }
         maven { url = 'https://maven.architectury.dev/' }
         maven { url = 'https://files.minecraftforge.net/maven/' }
-        maven { url = uri("https://maven.teamresourceful.com/repository/maven-public/") }
-        maven { url = "https://maven.blamejared.com/" }
+        maven { url = 'https://maven.parchmentmc.org' }
+        maven { url = 'https://maven.teamresourceful.com/repository/maven-public/' }
+        maven { url = 'https://maven.blamejared.com/' }
         gradlePluginPortal()
     }
 }

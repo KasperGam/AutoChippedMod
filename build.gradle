@@ -34,6 +34,9 @@ subprojects {
         maven {
             url = uri("https://maven.teamresourceful.com/repository/maven-public/")
         }
+        maven {
+            url = uri("https://maven.parchmentmc.org")
+        }
     }
 
     loom {
@@ -42,7 +45,11 @@ subprojects {
 
     dependencies {
         minecraft "net.minecraft:minecraft:$minecraft_version"
-        mappings loom.officialMojangMappings()
+        mappings loom.layered() {
+            officialMojangMappings()
+            parchment("org.parchmentmc.data:parchment-$minecraft_version:$parchment_version@zip")
+        }
+
         "modApi"("com.teamresourceful.resourcefullib:resourcefullib-$project.name-1.21:$resourcefulLib_version")
         "modApi"("earth.terrarium.athena:athena-$project.name-1.21:$athena_version")
         modImplementation group: "earth.terrarium.chipped", name: "chipped-$project.name-$minecraft_version", version: chipped_version
