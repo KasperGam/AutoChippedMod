@@ -23,11 +23,12 @@ public class AutoWorkbenchScreen extends AbstractContainerScreen<AutoWorkbenchMe
     public static final int SLOTS_WIDTH = 168;
     public static final int SLOTS_HEIGHT = 74;
     public static final int SLOTS_ROWS = 4;
-    public static final int OUTPUT_X_OFFSET = 112;
+    public static final int OUTPUT_X_OFFSET = 110;
     public static final int OUTPUT_Y_OFFSET = 18;
 
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(AutoChipped.MOD_ID, "textures/gui/container/auto_workbench.png");
     private static final ResourceLocation PROGRESS_SPRITE = ResourceLocation.fromNamespaceAndPath(AutoChipped.MOD_ID, "progress");
+    private static final ResourceLocation POWER_SPRITE = ResourceLocation.fromNamespaceAndPath(AutoChipped.MOD_ID, "power_bar");
 
     protected Double scrollAmount = 0.0;
     protected GridLayout grid;
@@ -101,7 +102,15 @@ public class AutoWorkbenchScreen extends AbstractContainerScreen<AutoWorkbenchMe
         graphics.pose().translate(0, 0, 50);
         // Should take in sprite, sprite width/height, sprite start x/y, screen x/y, tint color, sprite width/height to draw
         // The progress bar sprite size is 27/13
-        graphics.blitSprite(PROGRESS_SPRITE, 27, 13, 0, 0, left + 73, top + 19, 0xFFFFFFFF, width, 13);
+        graphics.blitSprite(PROGRESS_SPRITE, 27, 13, 0, 0, left + 71, top + 19, 0xFFFFFFFF, width, 13);
+        graphics.pose().popPose();
+
+        // Render power bar
+        int powerHeight = Mth.ceil(menu.getPowerLevel() * 31.0F);
+        graphics.pose().pushPose();
+        graphics.pose().translate(0, 31 - powerHeight, 50);
+        // The power bar sprite size is 9/31
+        graphics.blitSprite(POWER_SPRITE, 9, 31, 0, 0, left + 165, top + 12, 0xFFFFFFFF, 9, powerHeight);
         graphics.pose().popPose();
     }
     @Override

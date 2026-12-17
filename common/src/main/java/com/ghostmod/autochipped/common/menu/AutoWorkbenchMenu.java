@@ -22,9 +22,9 @@ public class AutoWorkbenchMenu extends AbstractContainerMenu {
     public static int INVENTORY_OFFSET_Y = 165;
     public static int HOTBAR_OFFSET_Y = 230;
     public static int INVENTORY_SLOT_GAP = 3;
-    public static int INPUT_OFFSET_X = 50;
+    public static int INPUT_OFFSET_X = 48;
     public static int INPUT_OFFSET_Y= 18;
-    public static int OUTPUT_OFFSET_X = 112;
+    public static int OUTPUT_OFFSET_X = 110;
     public static int INVENTORY_SLOT_SIZE = 16 + INVENTORY_SLOT_GAP;
 
     public Inventory inventory;
@@ -36,7 +36,7 @@ public class AutoWorkbenchMenu extends AbstractContainerMenu {
     protected final ContainerData containerData;
 
     public AutoWorkbenchMenu(int containerId, Inventory inventory, FriendlyByteBuf extraData) {
-        this(containerId, inventory, (AutoWorkbenchBlockEntity) inventory.player.level().getBlockEntity(extraData.readBlockPos()), new SimpleContainerData(2));
+        this(containerId, inventory, (AutoWorkbenchBlockEntity) inventory.player.level().getBlockEntity(extraData.readBlockPos()), new SimpleContainerData(AutoWorkbenchBlockEntity.CONTAINER_DATA_COUNT));
     }
 
     public AutoWorkbenchMenu(int containerId, Inventory inventory, AutoWorkbenchBlockEntity blockEntity, ContainerData containerData) {
@@ -115,6 +115,15 @@ public class AutoWorkbenchMenu extends AbstractContainerMenu {
         } else {
             return Mth.clamp((float)prog / (float)max, 0.0F, 1.0F);
         }
+    }
+
+    public float getPowerLevel() {
+        int power = this.containerData.get(AutoWorkbenchBlockEntity.POWER_DATA_INDEX);
+        int maxPower = this.containerData.get(AutoWorkbenchBlockEntity.MAX_POWER_DATA_INDEX);
+        if(maxPower == 0) {
+            return 0F;
+        }
+        return Mth.clamp((float)power / (float)maxPower, 0.0F, 1.0F);
     }
 
     protected List<ItemStack> getCraftOptions(ItemStack item) {

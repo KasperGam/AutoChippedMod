@@ -39,9 +39,15 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
 
     public static final int PROGRESS_DATA_INDEX = 0;
     public static final int MAX_PROGRESS_DATA_INDEX = 1;
+    public static final int POWER_DATA_INDEX = 2;
+    public static final int MAX_POWER_DATA_INDEX = 3;
+    public static final int CONTAINER_DATA_COUNT = 4;
 
     protected int craftProgress = 0;
     protected int maxCraftProgress = 10;
+
+    protected int power = 0;
+    protected int maxPower = 10000;
 
     protected final ContainerData containerData;
 
@@ -60,6 +66,12 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
                     case MAX_PROGRESS_DATA_INDEX -> {
                         return maxCraftProgress;
                     }
+                    case POWER_DATA_INDEX -> {
+                        return power;
+                    }
+                    case MAX_POWER_DATA_INDEX -> {
+                        return maxPower;
+                    }
                     default -> {
                         return 0;
                     }
@@ -71,12 +83,14 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
                 switch (i) {
                     case PROGRESS_DATA_INDEX -> craftProgress = j;
                     case MAX_PROGRESS_DATA_INDEX -> maxCraftProgress = j;
+                    case POWER_DATA_INDEX -> power = j;
+                    case MAX_POWER_DATA_INDEX -> maxPower = j;
                 }
             }
 
             @Override
             public int getCount() {
-                return 2;
+                return CONTAINER_DATA_COUNT;
             }
         };
     }
@@ -92,16 +106,20 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
     protected void loadAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
         super.loadAdditional(compoundTag, provider);
         ContainerHelper.loadAllItems(compoundTag, this.items, provider);
-        craftProgress = compoundTag.getShort("craftProgress");
-        maxCraftProgress = compoundTag.getShort("maxCraftProgress");
+        craftProgress = compoundTag.getShort("auto_workbench:craftProgress");
+        maxCraftProgress = compoundTag.getShort("auto_workbench:maxCraftProgress");
+        power = compoundTag.getInt("auto_workbench:power");
+        maxPower = compoundTag.getInt("auto_workbench:maxPower");
     }
 
     @Override
     protected void saveAdditional(CompoundTag compoundTag, HolderLookup.Provider provider) {
         super.saveAdditional(compoundTag, provider);
         ContainerHelper.saveAllItems(compoundTag, this.items, provider);
-        compoundTag.putShort("craftProgress", (short) craftProgress);
-        compoundTag.putShort("maxCraftProgress", (short) maxCraftProgress);
+        compoundTag.putShort("auto_workbench:craftProgress", (short) craftProgress);
+        compoundTag.putShort("auto_workbench:maxCraftProgress", (short) maxCraftProgress);
+        compoundTag.putInt("auto_workbench:power", power);
+        compoundTag.putInt("auto_workbench:maxPower", maxPower);
     }
 
     @Override
@@ -203,5 +221,17 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
 
     public ContainerData getData() {
         return containerData;
+    }
+
+    public int getStoredPower() {
+        return power;
+    }
+
+    public int getCapacity() {
+        return maxPower;
+    }
+
+    public void setPower(int newPower) {
+        power = newPower;
     }
 }
