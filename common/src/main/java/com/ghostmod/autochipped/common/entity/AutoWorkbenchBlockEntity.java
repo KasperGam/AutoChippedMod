@@ -43,7 +43,8 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
     public static final int MAX_POWER_DATA_INDEX = 3;
     public static final int CONTAINER_DATA_COUNT = 4;
 
-    public static final int FE_PER_TICK = 50;
+    private boolean hasBeenConfigured = false;
+    protected int energyPerTick = 50;
 
     protected int craftProgress = 0;
     protected int maxCraftProgress = 10;
@@ -177,7 +178,14 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
         }
     }
 
+    private void configure() {
+        hasBeenConfigured = true;
+    }
+
     public void tick(Level level, BlockPos blockPos, BlockState blockState) {
+        if(!hasBeenConfigured) {
+            configure();
+        }
         updateInputs(level);
         ItemStack input = getItem(SLOT_INPUT);
         ItemStack output = getItem(SLOT_OUTPUT);
@@ -203,11 +211,11 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
             return;
         }
 
-        if(power < FE_PER_TICK) {
+        if(power < energyPerTick) {
             return;
         }
 
-        power -= FE_PER_TICK;
+        power -= energyPerTick;
         craftProgress++;
         if(craftProgress >= maxCraftProgress) {
             craftProgress = 0;
