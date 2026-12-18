@@ -2,6 +2,7 @@
   "block.auto_chipped.auto_workbench": "Auto Workbench",
   "item.auto_chipped.auto_workbench": "Auto Workbench",
   "container.auto_chipped.auto_workbench": "Auto Workbench",
+  "tooltip.auto_chipped.auto_workbench.power": "%s/%s %s",
   "config.auto_chipped.auto_workbench": "Auto Workbench",
   "config.auto_chipped.auto_workbench.description": "Auto Workbench Settings",
   "config.auto_chipped.auto_workbench.capacity": "Energy Capacity",

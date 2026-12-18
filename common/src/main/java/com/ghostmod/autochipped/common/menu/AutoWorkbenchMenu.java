@@ -3,8 +3,10 @@ package com.ghostmod.autochipped.common.menu;
 import com.ghostmod.autochipped.common.entity.AutoWorkbenchBlockEntity;
 import com.ghostmod.autochipped.common.registries.ModBlocks;
 import com.ghostmod.autochipped.common.registries.ModMenus;
+import dev.architectury.platform.Platform;
 import earth.terrarium.chipped.common.registry.ModRecipeTypes;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -115,6 +117,16 @@ public class AutoWorkbenchMenu extends AbstractContainerMenu {
         } else {
             return Mth.clamp((float)prog / (float)max, 0.0F, 1.0F);
         }
+    }
+
+    public Component getPowerDisplay() {
+        int power = this.containerData.get(AutoWorkbenchBlockEntity.POWER_DATA_INDEX);
+        int maxPower = this.containerData.get(AutoWorkbenchBlockEntity.MAX_POWER_DATA_INDEX);
+        String unit = "FE";
+        if(Platform.isFabric()) {
+            unit = "E";
+        }
+        return Component.translatable("tooltip.auto_chipped.auto_workbench.power", power, maxPower, unit);
     }
 
     public float getPowerLevel() {
