@@ -48,6 +48,9 @@ dependencies {
 
     // Load the full JEI mod for development testing on NeoForge.
     localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
+
+    // Load full mezz-config mod for development testing
+    localRuntime("net.mezzdev.config:mezz_config-$minecraft_version-neoforge:$mezz_config_version")
 }
 
 processResources {

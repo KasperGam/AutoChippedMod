@@ -37,6 +37,9 @@ subprojects {
         maven {
             url = uri("https://maven.parchmentmc.org")
         }
+        maven {
+            url = uri("https://maven.blamejared.com")
+        }
     }
 
     loom {
@@ -52,6 +55,7 @@ subprojects {
 
         "modApi"("com.teamresourceful.resourcefullib:resourcefullib-$project.name-1.21:$resourcefulLib_version")
         "modApi"("earth.terrarium.athena:athena-$project.name-1.21:$athena_version")
+        compileOnly("net.mezzdev.config:mezz_config-$minecraft_version-config-api:$mezz_config_version")
         modImplementation group: "earth.terrarium.chipped", name: "chipped-$project.name-$minecraft_version", version: chipped_version
     }
 

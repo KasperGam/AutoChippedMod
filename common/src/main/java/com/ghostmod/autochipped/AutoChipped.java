@@ -1,5 +1,6 @@
 package com.ghostmod.autochipped;
 
+import com.ghostmod.autochipped.common.config.AutoChippedConfig;
 import com.ghostmod.autochipped.common.network.AutoChippedNetworkManager;
 import com.ghostmod.autochipped.common.registries.ModBlockEntities;
 import com.ghostmod.autochipped.common.registries.ModBlocks;
@@ -15,5 +16,6 @@ public final class AutoChipped {
         ModBlockEntities.register();
         ModMenus.register();
         AutoChippedNetworkManager.registerReceivers();
+        AutoChippedConfig.register();
     }
 }

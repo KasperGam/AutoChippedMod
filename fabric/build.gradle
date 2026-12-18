@@ -43,6 +43,9 @@ dependencies {
 
     // Load the full JEI mod for development testing on Fabric.
     modLocalRuntime("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}")
+
+    // Load full mezz-config mod for development testing
+    modLocalRuntime("net.mezzdev.config:mezz_config-${minecraft_version}-fabric:$mezz_config_version")
 }
 
 processResources {

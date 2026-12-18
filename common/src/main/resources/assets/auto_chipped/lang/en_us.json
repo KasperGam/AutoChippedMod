@@ -1,5 +1,13 @@
 {
   "block.auto_chipped.auto_workbench": "Auto Workbench",
   "item.auto_chipped.auto_workbench": "Auto Workbench",
-  "container.auto_chipped.auto_workbench": "Auto Workbench"
+  "container.auto_chipped.auto_workbench": "Auto Workbench",
+  "config.auto_chipped.auto_workbench": "Auto Workbench",
+  "config.auto_chipped.auto_workbench.description": "Auto Workbench Settings",
+  "config.auto_chipped.auto_workbench.capacity": "Energy Capacity",
+  "config.auto_chipped.auto_workbench.capacity.description": "How much energy the workbench has in its internal buffer",
+  "config.auto_chipped.auto_workbench.craft_speed_ticks": "Craft Speed",
+  "config.auto_chipped.auto_workbench.craft_speed_ticks.description": "How many ticks it takes to craft an item",
+  "config.auto_chipped.auto_workbench.craft_energy": "Craft Energy",
+  "config.auto_chipped.auto_workbench.craft_energy.description": "Energy requirement during crafting, per tick"
 }

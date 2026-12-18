@@ -1,5 +1,6 @@
 package com.ghostmod.autochipped.common.entity;
 
+import com.ghostmod.autochipped.common.config.AutoChippedConfig;
 import com.ghostmod.autochipped.common.menu.AutoWorkbenchMenu;
 import com.ghostmod.autochipped.common.registries.ModBlockEntities;
 import earth.terrarium.chipped.common.registry.ModRecipeTypes;
@@ -180,6 +181,11 @@ public class AutoWorkbenchBlockEntity extends BaseContainerBlockEntity implement
 
     private void configure() {
         hasBeenConfigured = true;
+        energyPerTick = AutoChippedConfig.WORKBENCH_ENERGY_PER_TICK.get();
+        maxCraftProgress = AutoChippedConfig.WORKBENCH_BASE_TICK_PER_CRAFT.get();
+        craftProgress = Math.min(craftProgress, maxCraftProgress);
+        maxPower = AutoChippedConfig.WORKBENCH_POWER_CAPACITY.get();
+        power = Math.min(power, maxPower);
     }
 
     public void tick(Level level, BlockPos blockPos, BlockState blockState) {
